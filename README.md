@@ -15,7 +15,7 @@
   
   The program should display the average marks up to two decimal places and the corresponding grade. 
   
-# Date : 
+# Date : 17-09-2026
 # Aim:
  To build a C program that receives inputs for a student’s marks in three subjects, calculates the average, and determines the grade using nested if-else statements with safe floating-point comparisons.
 # Algorithm:
@@ -56,7 +56,55 @@
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+
+#define EPSILON 1e-6
+
+int main() {
+    float m1, m2, m3, avg;
+
+    printf("Enter marks for three subjects (out of 100): ");
+    scanf("%f %f %f", &m1, &m2, &m3);
+
+    // Validate input range safely
+    if (m1 < -EPSILON || m1 > 100.0f + EPSILON ||
+        m2 < -EPSILON || m2 > 100.0f + EPSILON ||
+        m3 < -EPSILON || m3 > 100.0f + EPSILON) {
+        printf("Invalid marks entered. Marks must be between 0 and 100.\n");
+    } else {
+        avg = (m1 + m2 + m3) / 3.0f;
+        printf("Average Marks: %.2f\n", avg);
+
+        // Nested if-else with epsilon tolerance for safe floating-point comparison
+        if (avg >= 90.0f - EPSILON) {
+            printf("Grade: O (Outstanding)\n");
+        } else {
+            if (avg >= 80.0f - EPSILON) {
+                printf("Grade: A+ (Excellent)\n");
+            } else {
+                if (avg >= 70.0f - EPSILON) {
+                    printf("Grade: A (Very Good)\n");
+                } else {
+                    if (avg >= 60.0f - EPSILON) {
+                        printf("Grade: B+ (Good)\n");
+                    } else {
+                        if (avg >= 50.0f - EPSILON) {
+                            printf("Grade: B (Average)\n");
+                        } else {
+                            printf("Grade: F (Fail)\n");
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    return 0;
+}
 # Output:
+Enter marks for three subjects (out of 100): 89.999999 90.0 90.0
+Average Marks: 90.00
+Grade: O (Outstanding)
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -64,7 +112,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-2- Module 2 - FoC
 # Ex.No:7
   Develop a C program to display the multiplication table of a given number (15) up to 10.
-# Date : 
+# Date : 17-09-2026
 # Aim:
  To develop a C program that prints the multiplication table of the number 15 up to 10 using a for loop.
 # Algorithm:
@@ -88,7 +136,30 @@ Thus, the program was implemented and executed successfully, and the required ou
   Stop
 
 # Program:
+#include <stdio.h>
+
+int main() {
+    int num = 15, i;
+
+    printf("Multiplication Table of %d:\n", num);
+    for (i = 1; i <= 10; i++) {
+        printf("%d x %d = %d\n", num, i, num * i);
+    }
+
+    return 0;
+}
 # Output:
+Multiplication Table of 15:
+15 x 1 = 15
+15 x 2 = 30
+15 x 3 = 45
+15 x 4 = 60
+15 x 5 = 75
+15 x 6 = 90
+15 x 7 = 105
+15 x 8 = 120
+15 x 9 = 135
+15 x 10 = 150
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -96,7 +167,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-2- Module 2 - FoC
 # Ex.No:8
   Develop a C program to check whether a given number is prime or not.
-# Date : 
+# Date : 17-09-2026
 # Aim:
  To develop a C program that determines whether an input number is a prime number using a while loop.
 # Algorithm:
@@ -131,7 +202,37 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int num, i = 2, isPrime = 1;
+
+    printf("Enter a positive integer: ");
+    scanf("%d", &num);
+
+    if (num <= 1) {
+        isPrime = 0;
+    } else {
+        while (i <= num / 2) {
+            if (num % i == 0) {
+                isPrime = 0;
+                break;
+            }
+            i++;
+        }
+    }
+
+    if (isPrime == 1) {
+        printf("%d is a Prime number.\n", num);
+    } else {
+        printf("%d is not a Prime number.\n", num);
+    }
+
+    return 0;
+}
 # Output:
+Enter a positive integer: 29
+29 is a Prime number.
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -147,7 +248,7 @@ Thus, the program was implemented and executed successfully, and the required ou
  4   2  
  54321
  ```
-# Date : 
+# Date : 17-09-2026
 # Aim:
  To build a C program that prints the required numeric pattern for a given value of n using nested loops.
 # Algorithm:
@@ -179,7 +280,31 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int n, i, j;
+
+    printf("Enter the number of rows (n): ");
+    scanf("%d", &n);
+
+    for (i = 1; i <= n; i++) {
+        for (j = 1; j <= i; j++) {
+            printf("%d ", j);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
 # Output:
+Enter the number of rows (n): 5
+1 
+1 2 
+1 2 3 
+1 2 3 4 
+1 2 3 4 5
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -205,6 +330,7 @@ Thus, the program was implemented and executed successfully, and the required ou
  
  1  2  3  4  5  6  7  0  7  6  5  4  3  2  1
 
+# Date : 17-09-2026
 # Aim: 
   To formulate a C program to print a symmetric numeric pattern in which each row contains an increasing sequence of numbers from the row value up to 7, followed by 0 in the center, and then a decreasing sequence of numbers back to the row value.
 # Algorithm:
@@ -232,6 +358,40 @@ Thus, the program was implemented and executed successfully, and the required ou
   Decrease i by 1 and go back to Step 6.
 ### Step 8:
   Stop
+  # program :
+  #include <stdio.h>
+
+int main(void)
+{
+    printf("0\n");
+
+    for (int i = 7; i >= 1; i--) {
+        for (int j = i; j <= 7; j++)
+            printf("%d ", j);
+
+        printf("0 ");
+
+        for (int j = 7; j >= i; j--) {
+            printf("%d", j);
+            if (j > i)
+                printf(" ");
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+# output :
+0
+7 0 7
+6 7 0 7 6
+5 6 7 0 7 6 5
+4 5 6 7 0 7 6 5 4
+3 4 5 6 7 0 7 6 5 4 3
+2 3 4 5 6 7 0 7 6 5 4 3 2
+1 2 3 4 5 6 7 0 7 6 5 4 3 2 1
+
 # Result:
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
